@@ -43,8 +43,6 @@ requirements:
 test:
   requires:
     - python {{ python_min }}
-    # the test commands use pkg_resources, which was removed in setuptools 82
-    - setuptools <82
   imports:
     - lixtools
     - lixtools.atsas
@@ -56,8 +54,8 @@ test:
     # - lixtools.webcam  # see the comment above.
 
   commands:
-    - python -c "import os, pkg_resources; assert os.path.isfile(pkg_resources.resource_filename('lixtools', 'plate_label_template.html'))"
-    - python -c "import os, pkg_resources; assert os.path.isfile(pkg_resources.resource_filename('lixtools', 'template_report.ipynb'))"
+    - python -c "from importlib.resources import files; assert files('lixtools').joinpath('plate_label_template.html').is_file()"
+    - python -c "from importlib.resources import files; assert files('lixtools').joinpath('template_report.ipynb').is_file()"
 
 about:
   home: https://github.com/NSLS-II-LIX/lixtools
