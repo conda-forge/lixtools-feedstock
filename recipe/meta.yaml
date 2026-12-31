@@ -6,20 +6,21 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: 92ce01162702904804656717d7acf92e75bd5233db3e9f6f511e18a5309ef55d
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps
 
 requirements:
   host:
-    - python >=3.6
+    - python {{ python_min }}
     - pip
+    - setuptools
   run:
-    - python >=3.6
+    - python >={{ python_min }}
     - dask
     - fast-histogram
     - ipython
@@ -40,6 +41,8 @@ requirements:
     - tomopy
 
 test:
+  requires:
+    - python {{ python_min }}
   imports:
     - lixtools
     - lixtools.atsas
@@ -51,8 +54,8 @@ test:
     # - lixtools.webcam  # see the comment above.
 
   commands:
-    - python -c "import os, pkg_resources; assert os.path.isfile(pkg_resources.resource_filename('lixtools', 'plate_label_template.html'))"
-    - python -c "import os, pkg_resources; assert os.path.isfile(pkg_resources.resource_filename('lixtools', 'template_report.ipynb'))"
+    - python -c "from importlib.resources import files; assert files('lixtools').joinpath('plate_label_template.html').is_file()"
+    - python -c "from importlib.resources import files; assert files('lixtools').joinpath('template_report.ipynb').is_file()"
 
 about:
   home: https://github.com/NSLS-II-LIX/lixtools
