@@ -42,6 +42,8 @@ requirements:
 test:
   requires:
     - python {{ python_min }}
+    # the test commands use pkg_resources, which was removed in setuptools 82
+    - setuptools <82
   imports:
     - lixtools
     - lixtools.atsas
